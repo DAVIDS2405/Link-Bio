@@ -1,6 +1,10 @@
-module.exports = {
+const noVendorPrefix = /^(1|true|y|yes)$/i.test(
+  process.env.REFLEX_NO_AUTOPREFIXER ?? "",
+);
+
+export default {
   plugins: {
-    tailwindcss: {},
-    autoprefixer: {},
+    "postcss-import": {},
+    autoprefixer: noVendorPrefix ? false : {},
   },
-}
+};

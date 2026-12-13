@@ -1,0 +1,1 @@
+import{a as e,at as t,ct as n}from"./components-DTH-w6ES.js";import{n as r}from"./emotion-react.browser.esm-BsAOM0HL.js";var i=n(t(),1);function a(){return r(i.Fragment,{},r(`span`,{},`404: Page not found`),r(`title`,{},`404 - Not Found`),r(`meta`,{content:`The page was not found`,name:`description`}))}a.displayName=`Component(404)`;var o=e(a);export{o as default};

@@ -1,22 +1,18 @@
-import { useTheme } from "next-themes"
-import { useEffect, useState } from "react"
-import { ColorModeContext, defaultColorMode } from "/utils/context.js"
-
+import { useTheme } from "$/utils/react-theme";
+import { useEffect } from "react";
 
 export default function RadixThemesColorModeProvider({ children }) {
-    const {theme, setTheme} = useTheme()
-    const [colorMode, setColorMode] = useState(defaultColorMode)
-  
-    useEffect(() => {
-      setColorMode(theme)
-    }, [theme])
-  
-    const toggleColorMode = () => {
-      setTheme(theme === "light" ? "dark" : "light")
+  const { resolvedTheme } = useTheme();
+
+  useEffect(() => {
+    const radixRoot = document.querySelector(
+      '.radix-themes[data-is-root-theme="true"]',
+    );
+    if (radixRoot) {
+      radixRoot.classList.remove("light", "dark");
+      radixRoot.classList.add(resolvedTheme);
     }
-    return (
-      <ColorModeContext.Provider value={[ colorMode, toggleColorMode ]}>
-        {children}
-      </ColorModeContext.Provider>
-    )
-  }
+  }, [resolvedTheme]);
+
+  return children;
+}

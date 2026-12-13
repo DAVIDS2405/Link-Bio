@@ -1,0 +1,1 @@
+var e={PING:`http://localhost:8000/ping`,EVENT:`ws://localhost:8000/_event`,UPLOAD:`http://localhost:8000/_upload`,HEALTH:`http://localhost:8000/_health`,TRANSPORT:`websocket`,TEST_MODE:!1,REFLEX_VERSION:`0.12.0`};export{e as t};

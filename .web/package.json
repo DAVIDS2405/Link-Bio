@@ -1,29 +1,35 @@
 {
   "name": "reflex",
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "export": "next build",
-    "export-sitemap": "next build && next-sitemap",
-    "prod": "next start"
+    "dev": "react-router dev --host",
+    "export": "react-router build"
   },
   "dependencies": {
-    "@emotion/react": "11.11.1",
-    "@radix-ui/themes": "^2.0.0",
-    "axios": "1.6.0",
-    "json5": "2.2.3",
-    "lucide-react": "0.359.0",
-    "next": "14.0.1",
-    "next-sitemap": "4.1.8",
-    "next-themes": "0.2.1",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "react-focus-lock": "2.11.3",
-    "socket.io-client": "4.6.1",
-    "universal-cookie": "4.0.4"
+    "@radix-ui/themes": "3.3.0",
+    "@react-router/node": "8.5.3",
+    "isbot": "5.2.2",
+    "lucide-react": "1.26.0",
+    "mergician": "v2.0.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-error-boundary": "6.1.6",
+    "react-helmet": "6.1.0",
+    "react-router": "8.5.3",
+    "socket.io-client": "4.8.4",
+    "sonner": "2.0.8",
+    "universal-cookie": "8.1.2"
   },
   "devDependencies": {
-    "autoprefixer": "10.4.14",
-    "postcss": "8.4.31",
-    "tailwindcss": "3.3.2"
+    "@emotion/react": "11.14.0",
+    "@react-router/dev": "8.5.3",
+    "@react-router/fs-routes": "8.5.3",
+    "autoprefixer": "10.6.1",
+    "postcss": "8.5.30",
+    "postcss-import": "17.0.1",
+    "vite": "8.3.4"
+  },
+  "overrides": {
+    "ws": "8.23.0"
   }
 }

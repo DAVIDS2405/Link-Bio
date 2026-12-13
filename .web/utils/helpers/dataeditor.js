@@ -1,7 +1,7 @@
 import { GridCellKind } from "@glideapps/glide-data-grid";
 
 export function getDEColumn(columns, col) {
-  let c = columns[col];
+  const c = columns[col];
   c.pos = col;
   return c;
 }
@@ -40,20 +40,50 @@ export function formatCell(value, column) {
         readonly: !editable,
         allowOverlay: editable,
       };
+    case "image": {
+      const images = Array.isArray(value) ? value : value ? [value] : [];
+      return {
+        kind: GridCellKind.Image,
+        data: images,
+        allowAdd: false,
+        readonly: !editable,
+        allowOverlay: true,
+      };
+    }
     case "bool":
       return {
         kind: GridCellKind.Boolean,
         data: value,
         readonly: !editable,
       };
+    case "dropdown": {
+      const cellValue = value ? String(value) : "";
+      return {
+        kind: GridCellKind.Custom,
+        allowOverlay: editable,
+        copyData: cellValue,
+        displayData: cellValue,
+        readonly: !editable,
+        data: {
+          kind: "dropdown-cell",
+          allowedValues: (column.allowedValues || []).map((v) => String(v)),
+          value: cellValue,
+        },
+      };
+    }
     default:
       console.log(
-        "Warning: column.type is undefined for column.title=" + column.title
+        "Warning: column.type is undefined for column.title=" + column.title,
       );
       return {
         kind: GridCellKind.Text,
         data: value,
-        displayData: column.type,
+        displayData:
+          value == null
+            ? ""
+            : typeof value === "object"
+              ? JSON.stringify(value)
+              : String(value),
       };
   }
 }
