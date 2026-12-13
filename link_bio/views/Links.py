@@ -21,10 +21,10 @@ def link() -> rx.Component:
         ),
 
         link_button(
-            'Tiktok',
+            'TikTok',
             'Cortos sobre desarrollo de software y datos curiosos',
             Constants.TIKTOK_URL,
-            'music-2'
+            'tiktok'
         ),
         heading_title('Contacto'),
         link_button(

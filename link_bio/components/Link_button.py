@@ -1,5 +1,6 @@
 import reflex as rx
 from ..styles import Styles as styles
+from .Icon import render_icon
 
 
 def link_button(button_title: str, button_subtitle: str, link: str, icon: str) -> rx.Component:
@@ -8,7 +9,7 @@ def link_button(button_title: str, button_subtitle: str, link: str, icon: str) -
         rx.button(
             rx.hstack(
 
-                rx.icon(
+                render_icon(
                     tag=icon,
                     size=styles.Icon_Size.DEFAULT.value),
                 rx.vstack(
@@ -23,7 +24,9 @@ def link_button(button_title: str, button_subtitle: str, link: str, icon: str) -
 
                         style=styles.button_subtitle_style
                     ),
-                    spacing=styles.Spacing_Size.VERY_SMALL.value
+                    spacing=styles.Spacing_Size.VERY_SMALL.value,
+                    align='start',
+                    text_align='left'
                 ),
                 align='center',
                 spacing='4'

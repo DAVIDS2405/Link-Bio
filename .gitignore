@@ -21,13 +21,13 @@ examples/*
 !examples/feedback/
 .web
 .states
+reflex.log
 .idea
 .vscode
 .coverage
 .coverage.*
 .venv
 venv
-requirements.txt
 .pyi_generator_last_run
 .pyi_generator_diff
 reflex.db
@@ -49,3 +49,4 @@ CLAUDE.local.md
 automated-releases-backup-*.json
 # The tarball `npm run build` packs the frontend package into.
 packages/reflex-frontend/*.tgz
+public

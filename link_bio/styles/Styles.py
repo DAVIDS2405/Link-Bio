@@ -54,12 +54,12 @@ class Text_Size(Enum):
 
 BASE_STYLE = {
     "background-color": color.BACKGROUND.value,
-    "font-family": "PressStart2P",
+    "font-family": "'PressStart2P', monospace",
     "font-weight": "normal",
     "cursor": "url('cursor/cursor.png'), default",
 
     rx.heading: {
-        "font-family": "PressStart2P",
+        "font-family": "'PressStart2P', monospace",
         "font-weight": "normal",
     },
     rx.button: {

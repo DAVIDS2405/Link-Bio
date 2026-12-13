@@ -1,10 +1,6 @@
-python -m venv .venv
-source .venv/bin/activate
-pip install --upgrade pip
-pip install -r requirements.txt
+uv sync --locked --no-dev
 rm -rf public
-reflex init
-reflex export --frontend-only
+uv run --no-sync reflex init
+uv run --no-sync reflex export --frontend-only
 unzip frontend.zip -d public
 rm -f frontend.zip
-deactivate

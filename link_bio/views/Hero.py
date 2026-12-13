@@ -5,6 +5,7 @@ from ..components.Info_text import info_text
 from ..styles.Colors import Text_Colors as text_color
 from ..utils import Constants as constants
 from ..components.Link_button import link_button
+from ..components.Icon import render_icon
 
 
 def hero(live=False, live_title='') -> rx.Component:
@@ -14,7 +15,7 @@ def hero(live=False, live_title='') -> rx.Component:
                 rx.cond(
                     live,
                     rx.link(
-                        rx.icon(
+                        render_icon(
                             'twitch',
                             color='white',
                             size=20,

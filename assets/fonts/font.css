@@ -1,4 +1,5 @@
 @font-face {
-  font-family: PressStart2P;
-  src: url("PressStart2P-Regular.ttf") format("opentype");
+  font-family: "PressStart2P";
+  src: url("/fonts/PressStart2P-Regular.ttf") format("truetype");
+  font-display: swap;
 }
