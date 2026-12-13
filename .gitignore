@@ -1,10 +1,47 @@
-assets/external/
-.states
-*.db
-*.py[cod]
-.env
-.venv/
+**/.DS_Store
+**/*.pyc
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/
+**/.ruff_cache/
+.mypy_cache/
+assets/external/*
+dist/*
+# Only the tracked examples; private apps under examples/ stay ignored. The
+# pattern has a separator in the middle, so it is anchored to this directory
+# and leaves the examples that live inside packages and tests alone.
+examples/*
+!examples/README.md
+!examples/ruff.toml
+!examples/playground/
+!examples/feedback/
 .web
-__pycache__/
-link_bio/api
-link_bio/api/*
+.states
+.idea
+.vscode
+.coverage
+.coverage.*
+.venv
+venv
+requirements.txt
+.pyi_generator_last_run
+.pyi_generator_diff
+reflex.db
+.codspeed
+.reflex-bench/
+.env
+.env.*
+node_modules
+package-lock.json
+# ...except the frontend package, which CI installs with `npm ci`.
+!packages/reflex-frontend/package-lock.json
+*.pyi
+.pre-commit-config.yaml
+.claude/.worktrees
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Backups written by scripts/delete_automated_releases.sh
+automated-releases-backup-*.json
+# The tarball `npm run build` packs the frontend package into.
+packages/reflex-frontend/*.tgz
